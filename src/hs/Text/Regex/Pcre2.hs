@@ -97,7 +97,9 @@ module Text.Regex.Pcre2 (
     > findAllB2s :: Text -> [Text]
     > findAllB2s = b2
 
-    Other instances exist for niche uses, such as @[STM](https://hackage.haskell.org/package/stm/docs/Control-Monad-STM.html#t:STM)@.
+    This is implemented as @pure result \<|\> pure result \<|\> ...@; /be/
+    /cautious when choosing instances like @Vector@ as it may incur quadratic/
+    /performance penalties/.  To be safe, choose @[]@ and call @fromList@.
 
     By contrast, user errors are thrown purely.  If a user error is to be
     caught, it must be at the site where the match or substitution results are
