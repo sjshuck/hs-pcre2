@@ -1,6 +1,6 @@
 cabal-version: 1.12
 
--- This file has been generated from package.yaml by hpack version 0.39.1.
+-- This file has been generated from package.yaml by hpack version 0.39.6.
 --
 -- see: https://github.com/sol/hpack
 
@@ -18,9 +18,9 @@ license:        Apache-2.0
 license-file:   LICENSE
 build-type:     Simple
 tested-with:
-    GHC == 9.8.4
-  , GHC == 9.10.3
-  , GHC == 9.12.2
+    GHC == 9.10.3
+  , GHC == 9.12.5
+  , GHC == 9.14.2
 extra-source-files:
     README.md
     ChangeLog.md
@@ -204,10 +204,10 @@ library
     , template-haskell
     , text >=2
   default-language: GHC2021
-  if os(darwin)
-    ghc-options: -optc=-Wno-ignored-qualifiers
-  else
+  if os(linux)
     ghc-options: -optc=-Wno-discarded-qualifiers
+  else
+    ghc-options: -optc=-Wno-ignored-qualifiers
   if flag(support-jit)
     cpp-options: -DSUPPORT_JIT
     cc-options: -DSUPPORT_JIT

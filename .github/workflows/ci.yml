@@ -14,9 +14,9 @@ jobs:
         os: [ubuntu-latest, macOS-latest, windows-latest]
         ghc:
           # NOTE Keep in sync with package.yaml
-          - 9.8.4
           - 9.10.3
-          - 9.12.2
+          - 9.12.5
+          - 9.14.2
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
@@ -39,12 +39,11 @@ jobs:
         run: cabal build
       - name: Run tests
         run: cabal test --test-show-details=direct
-      # TODO Re-enable benchmarks after https://github.com/haskellari/microstache/issues/43 is done
-      #- name: Build benchmarks
-        #run: cabal build --enable-benchmarks
+      - name: Build benchmarks
+        run: cabal build --enable-benchmarks
         # pcre (via pcre-light) not available on windows (without further setup)
         # Also not building on macOS
-        #if: runner.os == 'Linux'
+        if: runner.os == 'Linux'
       - name: Build documentation
         run: cabal haddock
   stack:

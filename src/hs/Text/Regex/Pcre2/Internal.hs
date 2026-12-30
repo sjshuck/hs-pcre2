@@ -1,3 +1,4 @@
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE RecordWildCards #-}
@@ -10,7 +11,6 @@ import Control.Monad
 import Control.Monad.Cont
 import Control.Monad.State.Strict
 import Data.Either                (partitionEithers)
-import Data.Foldable              (foldl', toList)
 import Data.Functor.Identity      (Identity(..))
 import Data.IORef
 import Data.List.NonEmpty         (NonEmpty(..))
@@ -24,10 +24,15 @@ import Data.Typeable              (cast)
 import Foreign
 import Foreign.C.Types            (CInt(..), CUChar, CUInt(..))
 import Lens.Micro
-import Lens.Micro.Internal
 import Lens.Micro.Extras          (preview)
+import Lens.Micro.Internal
 import System.IO.Unsafe           (unsafePerformIO)
 import Text.Regex.Pcre2.Foreign
+#if MIN_VERSION_base(4, 20, 0)
+import Data.Foldable (toList)
+#else
+import Data.Foldable (foldl', toList)
+#endif
 
 -- * General utilities
 
